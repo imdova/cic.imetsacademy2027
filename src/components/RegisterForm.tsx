@@ -11,7 +11,17 @@ type Errors = { fullName?: string; email?: string; phone?: string };
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-export function RegisterForm() {
+export function RegisterForm({
+  title = "سجّل الآن واحصل على المحاضرة المجانية",
+  submitLabel = "شاهد المحاضرة المجانية من هنا",
+  successText = "يمكنك الآن مشاهدة المحاضرة المجانية.",
+  showLectureLink = true,
+}: {
+  title?: string;
+  submitLabel?: string;
+  successText?: string;
+  showLectureLink?: boolean;
+} = {}) {
   const uid = useId();
   const [fullName, setFullName] = useState("");
   const [email, setEmail] = useState("");
@@ -59,21 +69,21 @@ export function RegisterForm() {
     <div id="register" className="card overflow-hidden">
       <h2 className="section-title flex items-center gap-2 bg-mist px-6 py-4">
         <PlayCircle className="h-6 w-6 text-brand" aria-hidden />
-        سجّل الآن واحصل على المحاضرة المجانية
+        {title}
       </h2>
 
       {status === "done" ? (
         <div className="flex flex-col items-center gap-3 px-6 py-12 text-center" role="status">
           <CheckCircle2 className="h-14 w-14 text-emerald-500" aria-hidden />
           <p className="text-xl font-extrabold text-navy-900">تم التسجيل بنجاح</p>
-          <p className="text-sm text-slate-600">يمكنك الآن مشاهدة المحاضرة المجانية.</p>
-          {FREE_LECTURE_URL ? (
+          <p className="text-sm text-slate-600">{successText}</p>
+          {showLectureLink && FREE_LECTURE_URL ? (
             <a href={FREE_LECTURE_URL} target="_blank" rel="noopener noreferrer" className="btn-gold mt-2">
               <ArrowLeft className="h-5 w-5" aria-hidden />
               شاهد المحاضرة المجانية من هنا
             </a>
           ) : (
-            <p className="text-sm font-bold text-navy-900">سنرسل لك رابط المحاضرة على واتساب والبريد الإلكتروني.</p>
+            <p className="text-sm font-bold text-navy-900">سنتواصل معك قريباً على واتساب والبريد الإلكتروني.</p>
           )}
         </div>
       ) : (
@@ -154,7 +164,7 @@ export function RegisterForm() {
 
           <button type="submit" disabled={status === "sending"} className="btn-gold w-full disabled:opacity-70">
             {status === "sending" ? <Loader2 className="h-5 w-5 animate-spin" aria-hidden /> : <ArrowLeft className="h-5 w-5" aria-hidden />}
-            شاهد المحاضرة المجانية من هنا
+            {submitLabel}
           </button>
           <p className="flex items-center justify-center gap-1.5 text-xs text-slate-600">
             <Lock className="h-3.5 w-3.5" aria-hidden />

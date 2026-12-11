@@ -5,7 +5,7 @@ import { Play, X } from "lucide-react";
 import { SITE } from "@/lib/content";
 
 /** Poster thumbnail that opens the intro video in a modal. */
-export function VideoCard({ className = "" }: { className?: string }) {
+export function VideoCard({ className = "", label = "مقدمة عن البرنامج" }: { className?: string; label?: string }) {
   const [open, setOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -32,7 +32,7 @@ export function VideoCard({ className = "" }: { className?: string }) {
         </span>
         <span className="absolute bottom-3 start-4 text-start text-white">
           <span className="block text-sm font-bold" dir="ltr">{SITE.videoDuration}</span>
-          <span className="block font-extrabold">مقدمة عن البرنامج</span>
+          <span className="block font-extrabold">{label}</span>
         </span>
       </button>
 

@@ -42,10 +42,10 @@ export const SITE = {
 export const whatsappLink = `https://wa.me/${SITE.whatsapp}`;
 
 export const NAV = [
-  { label: "البرامج والدبلومات", href: "#highlights", dropdown: true },
-  { label: "عن شهادة CBIC", href: "#cbic" },
-  { label: "للمهنيين الصحيين", href: "#why" },
-  { label: "عن IMETS", href: "#leaders" },
+  { label: "دبلومة مكافحة العدوى", href: "/diploma-infection-control" },
+  { label: "عن شهادة CBIC", href: "/#cbic" },
+  { label: "للمهنيين الصحيين", href: "/#why" },
+  { label: "البرامج والدبلومات", href: "/#highlights", dropdown: true },
 ];
 
 export type Item = { icon: LucideIcon; title: string };

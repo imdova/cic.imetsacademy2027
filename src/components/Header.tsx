@@ -1,20 +1,21 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { ArrowLeft, ChevronDown, Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { WhatsAppIcon } from "./Icons";
 import { NAV, whatsappLink } from "@/lib/content";
 
-export function Header() {
+export function Header({ registerHref = "#register" }: { registerHref?: string }) {
   const [open, setOpen] = useState(false);
 
   return (
     <header className="sticky top-0 z-40 border-b border-blue-100 bg-white/95 backdrop-blur">
       <div className="container-x flex h-16 items-center justify-between gap-4">
-        <a href="#top" aria-label="IMETS Medical School">
+        <Link href="/" aria-label="IMETS Medical School">
           <Logo />
-        </a>
+        </Link>
 
         <nav className="hidden items-center gap-7 text-sm font-bold text-navy-900 lg:flex" aria-label="التنقل الرئيسي">
           {NAV.map((n) => (
@@ -35,7 +36,7 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a href="#register" className="btn-gold !px-5 !py-2 text-sm">
+          <a href={registerHref} className="btn-gold !px-5 !py-2 text-sm">
             <ArrowLeft className="h-4 w-4" aria-hidden />
             سجّل الآن
           </a>
