@@ -34,7 +34,7 @@ import {
 
 /** Set these in `.env.local` – see `.env.example`. */
 export const SITE = {
-  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "201000000000",
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "201008815007",
   introVideoUrl: process.env.NEXT_PUBLIC_INTRO_VIDEO_URL ?? "",
   videoDuration: "2:45",
   /** Contact details – plain text. Empty values are hidden on the page. */
@@ -114,7 +114,7 @@ export const SPECIALTIES = [
 ];
 
 /** Free lecture link shown after registration. Set in `.env.local`. */
-export const FREE_LECTURE_URL = process.env.NEXT_PUBLIC_FREE_LECTURE_URL ?? "";
+export const FREE_LECTURE_URL = process.env.NEXT_PUBLIC_FREE_LECTURE_URL ?? "https://www.youtube.com/watch?v=uZeCCMTi6vI";
 
 export const CBIC = {
   title: "كل ما تريد معرفته عن شهادة CBIC",
