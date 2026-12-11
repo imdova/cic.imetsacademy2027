@@ -26,7 +26,7 @@ export function Certificate() {
         aria-label="شهادة American Board in Infection Control من IMETS"
       >
         <div className="flex flex-col items-center gap-1 border border-gold/70 px-3 py-5 text-center">
-          <Logo />
+          <Logo className="h-8 w-auto" />
           <p className="mt-2 text-sm font-black text-navy-900" dir="ltr">American Board in</p>
           <p className="text-sm font-black text-navy-900" dir="ltr">Infection Control</p>
           <span className="my-1 h-px w-20 bg-gold" />

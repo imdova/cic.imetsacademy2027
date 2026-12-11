@@ -14,7 +14,7 @@ export function Header({ registerHref = "#register" }: { registerHref?: string }
     <header className="sticky top-0 z-40 border-b border-blue-100 bg-white/95 backdrop-blur">
       <div className="container-x flex h-16 items-center justify-between gap-4">
         <Link href="/" aria-label="IMETS Medical School">
-          <Logo />
+          <Logo className="h-11 w-auto sm:h-12" />
         </Link>
 
         <nav className="hidden items-center gap-7 text-sm font-bold text-navy-900 lg:flex" aria-label="التنقل الرئيسي">
