@@ -39,8 +39,8 @@ export const SITE = {
   videoDuration: "2:45",
   /** Contact details – plain text. Empty values are hidden on the page. */
   email: "",
-  address: "",
-  workingHours: "",
+  address: "مدينة نصر - القاهرة - مصر",
+  workingHours: "10:00 ص - 6:00 م",
 };
 
 export const whatsappLink = `https://wa.me/${SITE.whatsapp}`;

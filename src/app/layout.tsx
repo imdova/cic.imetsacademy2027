@@ -38,6 +38,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             image: `${SITE_URL}/images/og.jpg`,
             description: "أول وأكبر مركز تدريب متخصص في مجال الرعاية الصحية.",
             telephone: PHONE_E164,
+            address: { "@type": "PostalAddress", addressLocality: "مدينة نصر، القاهرة", addressCountry: "EG" },
             contactPoint: [{ "@type": "ContactPoint", telephone: PHONE_E164, contactType: "customer support", availableLanguage: ["ar", "en"] }],
           }}
         />
