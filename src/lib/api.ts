@@ -16,3 +16,17 @@ export async function submitLead(lead: Lead): Promise<void> {
   void lead;
   await new Promise((r) => setTimeout(r, 700));
 }
+
+export type ContactMessage = {
+  fullName: string;
+  email: string;
+  /** E.164 */
+  phone: string;
+  message: string;
+};
+
+/** Frontend-only stub – replace with a real endpoint (see `submitLead`). */
+export async function submitContact(msg: ContactMessage): Promise<void> {
+  void msg;
+  await new Promise((r) => setTimeout(r, 700));
+}

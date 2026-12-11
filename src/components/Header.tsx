@@ -4,8 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { ArrowLeft, ChevronDown, Menu, X } from "lucide-react";
 import { Logo } from "./Logo";
-import { WhatsAppIcon } from "./Icons";
-import { NAV, whatsappLink } from "@/lib/content";
+import { NAV } from "@/lib/content";
 
 export function Header({ registerHref = "#register" }: { registerHref?: string }) {
   const [open, setOpen] = useState(false);
@@ -24,15 +23,6 @@ export function Header({ registerHref = "#register" }: { registerHref?: string }
               {n.label}
             </a>
           ))}
-          <a
-            href={whatsappLink}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 hover:text-brand"
-          >
-            <WhatsAppIcon className="h-5 w-5 text-emerald-500" />
-            تواصل معنا
-          </a>
         </nav>
 
         <div className="flex items-center gap-2">
@@ -55,7 +45,7 @@ export function Header({ registerHref = "#register" }: { registerHref?: string }
       {open && (
         <nav className="border-t border-blue-100 bg-white px-4 py-3 lg:hidden" aria-label="قائمة الجوال">
           <ul className="flex flex-col gap-1 text-sm font-bold text-navy-900">
-            {[...NAV, { label: "تواصل معنا", href: whatsappLink }].map((n) => (
+            {NAV.map((n) => (
               <li key={n.label}>
                 <a href={n.href} onClick={() => setOpen(false)} className="block rounded-lg px-3 py-2.5 hover:bg-mist">
                   {n.label}

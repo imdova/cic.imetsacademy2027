@@ -37,6 +37,10 @@ export const SITE = {
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "201000000000",
   introVideoUrl: process.env.NEXT_PUBLIC_INTRO_VIDEO_URL ?? "",
   videoDuration: "2:45",
+  /** Optional – shown on the contact page / footer only when set. */
+  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
+  address: process.env.NEXT_PUBLIC_ADDRESS ?? "",
+  workingHours: process.env.NEXT_PUBLIC_WORKING_HOURS ?? "",
 };
 
 export const whatsappLink = `https://wa.me/${SITE.whatsapp}`;
@@ -46,6 +50,8 @@ export const NAV = [
   { label: "عن شهادة CBIC", href: "/#cbic" },
   { label: "للمهنيين الصحيين", href: "/#why" },
   { label: "البرامج والدبلومات", href: "/#highlights", dropdown: true },
+  { label: "من نحن", href: "/about" },
+  { label: "تواصل معنا", href: "/contact" },
 ];
 
 export type Item = { icon: LucideIcon; title: string };
