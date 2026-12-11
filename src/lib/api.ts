@@ -1,10 +1,10 @@
 export type Lead = {
   fullName: string;
   email: string;
+  /** E.164, e.g. +201001234567 */
   phone: string;
-  jobTitle: string;
-  workplace: string;
-  country: string;
+  /** Optional: doctor | dentistry | pharmacy | nursing | allied-health | others */
+  specialty: string;
 };
 
 /**

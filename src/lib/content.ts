@@ -82,24 +82,14 @@ export const TESTIMONIAL = {
   role: "أخصائي مكافحة عدوى",
 };
 
-export const COUNTRIES = [
-  "مصر",
-  "السعودية",
-  "الإمارات",
-  "الكويت",
-  "قطر",
-  "البحرين",
-  "عُمان",
-  "الأردن",
-  "العراق",
-  "ليبيا",
-  "السودان",
-  "اليمن",
-  "لبنان",
-  "فلسطين",
-  "سوريا",
-  "الجزائر",
-  "تونس",
-  "المغرب",
-  "أخرى",
+export const SPECIALTIES = [
+  { value: "doctor", label: "طبيب" },
+  { value: "dentistry", label: "طب الأسنان" },
+  { value: "pharmacy", label: "صيدلة" },
+  { value: "nursing", label: "تمريض" },
+  { value: "allied-health", label: "العلوم الصحية المساعدة" },
+  { value: "others", label: "أخرى" },
 ];
+
+/** Free lecture link shown after registration. Set in `.env.local`. */
+export const FREE_LECTURE_URL = process.env.NEXT_PUBLIC_FREE_LECTURE_URL ?? "";
