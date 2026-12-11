@@ -1,5 +1,7 @@
-import { ArrowLeft, BadgeCheck, CheckCircle2, ShieldCheck, Sparkles, Target } from "lucide-react";
+import { ArrowLeft, BadgeCheck, CheckCircle2, Lightbulb, MapPin, ShieldCheck, Sparkles, Target } from "lucide-react";
+import "flag-icons/css/flag-icons.min.css";
 import { CBIC } from "@/lib/content";
+import { ShareButton } from "./ShareButton";
 
 const Q = ({ children, light = false }: { children: React.ReactNode; light?: boolean }) => (
   <h3 className={`text-xl font-extrabold leading-snug sm:text-2xl ${light ? "text-white" : "text-navy-900"}`}>
@@ -19,7 +21,7 @@ const Badge = ({ n, light = false }: { n: number; light?: boolean }) => (
 );
 
 export function CbicSection() {
-  const { intro, eligible, requirements, exam, hard } = CBIC;
+  const { intro, eligible, requirements, exam, hard, logistics, why, share } = CBIC;
 
   return (
     <section id="cbic" className="relative overflow-hidden bg-gradient-to-b from-mist via-white to-mist py-14 sm:py-20">
@@ -177,6 +179,102 @@ export function CbicSection() {
             </aside>
           </div>
         </article>
+
+        {/* 6 — exam time & place */}
+        <article className="card mt-6 p-6 sm:p-8">
+          <div className="flex items-start gap-3">
+            <Badge n={6} />
+            <Q>{logistics.question}</Q>
+          </div>
+
+          <ul className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+            {logistics.stats.map((st) => (
+              <li
+                key={st.big}
+                className="rounded-2xl bg-gradient-to-br from-navy-900 to-navy-700 p-4 text-center text-white shadow-lg"
+              >
+                <p className="text-2xl font-black text-gold sm:text-3xl">{st.big}</p>
+                <p className="mt-1 text-xs font-semibold text-blue-100 sm:text-sm">{st.small}</p>
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-6 grid gap-6 lg:grid-cols-2">
+            <div>
+              <p className="flex items-center gap-2 font-extrabold text-navy-900">
+                <MapPin className="h-5 w-5 text-brand" aria-hidden />
+                {logistics.countriesTitle}
+              </p>
+              <ul className="mt-3 flex flex-wrap gap-2">
+                {logistics.countries.map((c) => (
+                  <li
+                    key={c.iso}
+                    className="flex items-center gap-2 rounded-full border border-blue-100 bg-mist px-3 py-1.5 text-sm font-bold text-navy-900"
+                  >
+                    <span className={`fi fi-${c.iso} rounded-sm`} aria-hidden />
+                    {c.name}
+                  </li>
+                ))}
+              </ul>
+              <ul className="mt-4 space-y-3 leading-loose text-slate-700">
+                {logistics.notes.map((n) => (
+                  <li key={n.slice(0, 16)} className="flex gap-2">
+                    <CheckCircle2 className="mt-1.5 h-5 w-5 shrink-0 text-emerald-500" aria-hidden />
+                    {n}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <aside className="rounded-2xl border-s-4 border-gold bg-gold/10 p-5">
+              <p className="flex items-center gap-2 text-lg font-black text-navy-900">
+                <Lightbulb className="h-6 w-6 text-gold-600" aria-hidden />
+                {logistics.tipTitle}
+              </p>
+              <p className="mt-2 leading-loose text-navy-900">{logistics.tip}</p>
+            </aside>
+          </div>
+        </article>
+
+        {/* 7 — why study the American board */}
+        <article className="relative mt-6 overflow-hidden rounded-3xl bg-gradient-to-br from-navy-950 via-navy-900 to-navy-700 p-6 text-white shadow-2xl sm:p-10">
+          <div className="flex items-start gap-3">
+            <Badge n={7} light />
+            <Q light>{why.question}</Q>
+          </div>
+          <p className="mt-4 leading-loose text-blue-50">{why.intro}</p>
+
+          <ul className="mt-6 grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+            {why.reasons.map(({ icon: Icon, text }) => (
+              <li key={text} className="flex gap-3 rounded-2xl border border-white/15 bg-white/10 p-4 backdrop-blur">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gold text-navy-950">
+                  <Icon className="h-6 w-6" aria-hidden />
+                </span>
+                <p className="text-sm font-bold leading-relaxed">{text}</p>
+              </li>
+            ))}
+          </ul>
+
+          <p className="mt-6 leading-loose text-blue-100">{why.note}</p>
+
+          <div className="mt-6 rounded-2xl bg-white p-5 text-navy-900">
+            <p className="text-xl font-black">{why.promisesTitle}</p>
+            <ul className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {why.promises.map(({ icon: Icon, text }) => (
+                <li key={text} className="flex items-center gap-3 rounded-xl bg-mist p-3 font-extrabold">
+                  <Icon className="h-6 w-6 shrink-0 text-brand" aria-hidden />
+                  {text}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </article>
+
+        {/* share */}
+        <div className="mt-8 flex flex-col items-center gap-4 rounded-3xl border border-dashed border-brand/40 bg-white/70 p-6 text-center sm:flex-row sm:justify-between sm:text-start">
+          <p className="text-lg font-extrabold text-navy-900">{share.title}</p>
+          <ShareButton text={share.text} message={share.message} />
+        </div>
 
         <div className="mt-10 text-center">
           <a href="#register" className="btn-gold">
