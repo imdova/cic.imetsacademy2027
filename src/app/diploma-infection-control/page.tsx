@@ -66,6 +66,7 @@ export default function DiplomaPage() {
               submitLabel="اشترك الآن مجاناً"
               successText="تم استلام بياناتك."
               showLectureLink={false}
+              program="diploma-ic"
             />
           </div>
         </section>

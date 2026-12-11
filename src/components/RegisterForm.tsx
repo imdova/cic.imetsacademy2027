@@ -16,11 +16,13 @@ export function RegisterForm({
   submitLabel = "شاهد المحاضرة المجانية من هنا",
   successText = "يمكنك الآن مشاهدة المحاضرة المجانية.",
   showLectureLink = true,
+  program = "cic",
 }: {
   title?: string;
   submitLabel?: string;
   successText?: string;
   showLectureLink?: boolean;
+  program?: "cic" | "diploma-ic";
 } = {}) {
   const uid = useId();
   const [fullName, setFullName] = useState("");
@@ -28,6 +30,7 @@ export function RegisterForm({
   const [country, setCountry] = useState<CountryCode>("EG");
   const [number, setNumber] = useState("");
   const [specialty, setSpecialty] = useState("");
+  const [website, setWebsite] = useState("");
   const [errors, setErrors] = useState<Errors>({});
   const [status, setStatus] = useState<"idle" | "sending" | "done" | "error">("idle");
 
@@ -45,7 +48,7 @@ export function RegisterForm({
 
     setStatus("sending");
     try {
-      await submitLead({ fullName: fullName.trim(), email: email.trim(), phone: parsed!.number, specialty });
+      await submitLead({ fullName: fullName.trim(), email: email.trim(), phone: parsed!.number, specialty, program, website });
       setStatus("done");
     } catch {
       setStatus("error");
@@ -88,6 +91,16 @@ export function RegisterForm({
         </div>
       ) : (
         <form onSubmit={onSubmit} noValidate className="space-y-3 p-6">
+          <input
+            type="text"
+            name="website"
+            value={website}
+            onChange={(e) => setWebsite(e.target.value)}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+            className="absolute -left-[9999px] h-0 w-0 opacity-0"
+          />
           <div>
             <label htmlFor={`${uid}-name`} className="sr-only">الاسم</label>
             <div className={inputWrap(errors.fullName)}>
