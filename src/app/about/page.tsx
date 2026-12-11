@@ -3,13 +3,10 @@ import Link from "next/link";
 import { ArrowLeft, ShieldCheck, Target } from "lucide-react";
 import { Header } from "@/components/Header";
 import { DiplomaTestimonials, DiplomaWhyImets } from "@/components/DiplomaSections";
+import { PAGES, buildMetadata } from "@/lib/seo";
 import { ABOUT } from "@/lib/about";
 
-export const metadata: Metadata = {
-  title: "من نحن | IMETS Medical School",
-  description: ABOUT.intro,
-  alternates: { canonical: "/about" },
-};
+export const metadata: Metadata = buildMetadata(PAGES.about);
 
 export default function AboutPage() {
   return (

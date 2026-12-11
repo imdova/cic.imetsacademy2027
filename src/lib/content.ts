@@ -37,10 +37,10 @@ export const SITE = {
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "201000000000",
   introVideoUrl: process.env.NEXT_PUBLIC_INTRO_VIDEO_URL ?? "",
   videoDuration: "2:45",
-  /** Optional – shown on the contact page / footer only when set. */
-  email: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? "",
-  address: process.env.NEXT_PUBLIC_ADDRESS ?? "",
-  workingHours: process.env.NEXT_PUBLIC_WORKING_HOURS ?? "",
+  /** Contact details – plain text. Empty values are hidden on the page. */
+  email: "",
+  address: "",
+  workingHours: "",
 };
 
 export const whatsappLink = `https://wa.me/${SITE.whatsapp}`;

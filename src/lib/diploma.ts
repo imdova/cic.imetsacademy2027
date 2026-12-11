@@ -13,7 +13,8 @@ import {
 
 export const DIPLOMA_PATH = "/diploma-infection-control";
 export const PHONE_DISPLAY = "+20 100 881 5007";
-export const PHONE_HREF = "tel:+201008815007";
+export const PHONE_E164 = "+201008815007";
+export const PHONE_HREF = `tel:${PHONE_E164}`;
 
 export const DIPLOMA = {
   accreditation: "باعتماد المعهد الأمريكي في جودة الرعاية الصحية وإدارة المستشفيات",

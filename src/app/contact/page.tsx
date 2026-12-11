@@ -4,13 +4,10 @@ import { Header } from "@/components/Header";
 import { ContactForm } from "@/components/ContactForm";
 import { WhatsAppIcon } from "@/components/Icons";
 import { SITE, whatsappLink } from "@/lib/content";
+import { PAGES, buildMetadata } from "@/lib/seo";
 import { PHONE_DISPLAY, PHONE_HREF } from "@/lib/diploma";
 
-export const metadata: Metadata = {
-  title: "تواصل معنا | IMETS Medical School",
-  description: "تواصل مع فريق IMETS Medical School عبر الهاتف أو واتساب أو أرسل لنا رسالة.",
-  alternates: { canonical: "/contact" },
-};
+export const metadata: Metadata = buildMetadata(PAGES.contact);
 
 type Card = { icon: LucideIcon | typeof WhatsAppIcon; title: string; value: string; href?: string; ltr?: boolean; external?: boolean };
 

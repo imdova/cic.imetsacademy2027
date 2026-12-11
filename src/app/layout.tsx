@@ -1,20 +1,20 @@
 import type { Metadata, Viewport } from "next";
 import "@fontsource-variable/cairo";
 import "./globals.css";
+import { JsonLd } from "@/components/JsonLd";
+import { PAGES, SITE_NAME, SITE_URL, buildMetadata } from "@/lib/seo";
+import { PHONE_E164 } from "@/lib/diploma";
 import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "البورد الأمريكي في مكافحة العدوى | IMETS Medical School",
-  description:
-    "برنامج احترافي متكامل لتأهيلك وفق المعايير الدولية للوقاية من العدوى ومكافحتها في المنشآت الصحية، بشهادة معتمدة من IMETS Medical School.",
-  openGraph: {
-    title: "البورد الأمريكي في مكافحة العدوى",
-    description:
-      "تأهيل احترافي وفق المعايير الدولية للوقاية من العدوى ومكافحتها في المنشآت الصحية.",
-    locale: "ar_AR",
-    type: "website",
-    images: ["/images/hero.webp"],
-  },
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  publisher: SITE_NAME,
+  category: "education",
+  formatDetection: { telephone: true, email: true, address: false },
+  ...buildMetadata(PAGES.home),
 };
 
 export const viewport: Viewport = {
@@ -27,6 +27,20 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="ar" dir="rtl" className="h-full antialiased">
       <body className="flex min-h-full flex-col">{children}
+        <JsonLd
+          data={{
+            "@context": "https://schema.org",
+            "@type": "EducationalOrganization",
+            name: SITE_NAME,
+            alternateName: ["IMETS", "أيمتس أكاديمي"],
+            url: SITE_URL,
+            logo: `${SITE_URL}/images/logo.png`,
+            image: `${SITE_URL}/images/og.jpg`,
+            description: "أول وأكبر مركز تدريب متخصص في مجال الرعاية الصحية.",
+            telephone: PHONE_E164,
+            contactPoint: [{ "@type": "ContactPoint", telephone: PHONE_E164, contactType: "customer support", availableLanguage: ["ar", "en"] }],
+          }}
+        />
         <Footer />
       </body>
     </html>

@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Header } from "@/components/Header";
+import { JsonLd } from "@/components/JsonLd";
+import { PAGES, SITE_NAME, SITE_URL, buildMetadata } from "@/lib/seo";
 import { RegisterForm } from "@/components/RegisterForm";
 import {
   DiplomaAbout,
@@ -16,16 +18,38 @@ import {
   DiplomaWho,
 } from "@/components/DiplomaSections";
 
-export const metadata: Metadata = {
-  title: "دبلوم مكافحة العدوى | IMETS Academy",
-  description:
-    "دبلوم مكافحة العدوى بإعتماد المعهد الأمريكي في جودة الرعاية الصحية وإدارة المستشفيات — 18 محاضرة، 80 ساعة، أونلاين بالعربية والإنجليزية.",
-  alternates: { canonical: "/diploma-infection-control" },
-};
+export const metadata: Metadata = buildMetadata(PAGES.diploma);
 
 export default function DiplomaPage() {
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "Course",
+          name: "دبلوم مكافحة العدوى",
+          description: PAGES.diploma.description,
+          url: `${SITE_URL}${PAGES.diploma.path}`,
+          inLanguage: ["ar", "en"],
+          educationalLevel: "Professional",
+          provider: { "@type": "EducationalOrganization", name: SITE_NAME, url: SITE_URL },
+          hasCourseInstance: {
+            "@type": "CourseInstance",
+            courseMode: "online",
+            courseWorkload: "PT80H",
+          },
+        }}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "الرئيسية", item: SITE_URL },
+            { "@type": "ListItem", position: 2, name: "دبلوم مكافحة العدوى", item: `${SITE_URL}${PAGES.diploma.path}` },
+          ],
+        }}
+      />
       <Header registerHref="#register" />
       <main>
         <DiplomaHero />
