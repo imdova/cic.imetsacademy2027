@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-navy-950: #071d54;
+  --color-navy-900: #0a2a7a;
+  --color-navy-800: #0d3496;
+  --color-navy-700: #1346b8;
+  --color-brand: #1d4fd8;
+  --color-gold: #ffc21a;
+  --color-gold-600: #f5a700;
+  --color-ink: #0b1f4d;
+  --color-mist: #f1f6ff;
+  --font-sans: "Cairo Variable", ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: #fff;
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  }
+  .btn-gold {
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-gold px-7 py-3 text-base font-extrabold text-navy-950 shadow-[0_6px_20px_-6px_rgba(245,167,0,0.8)] transition hover:-translate-y-0.5 hover:bg-gold-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white;
+  }
+  .card {
+    @apply rounded-2xl border border-blue-100 bg-white shadow-[0_8px_30px_-12px_rgba(19,70,184,0.25)];
+  }
+  .section-title {
+    @apply text-2xl font-extrabold text-navy-900 sm:text-3xl;
+  }
+}
