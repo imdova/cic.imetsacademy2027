@@ -38,7 +38,7 @@ export const SITE = {
   introVideoUrl: process.env.NEXT_PUBLIC_INTRO_VIDEO_URL ?? "",
   videoDuration: "2:45",
   /** Contact details – plain text. Empty values are hidden on the page. */
-  email: "",
+  email: "info@imetsacademy.com",
   address: "مدينة نصر - القاهرة - مصر",
   workingHours: "10:00 ص - 6:00 م",
 };
